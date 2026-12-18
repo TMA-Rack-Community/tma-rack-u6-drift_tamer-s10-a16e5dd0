@@ -1,0 +1,4 @@
+state.step = abs(input.cv_in - state.out_val)
+state.out_val = state.out_val + max(0, min(state.step, (input.cv_in - state.out_val) / (select(input.cv_in > state.out_val, param.rise, param.fall) / 1000) / sample_rate)) * select(input.cv_in > state.out_val, 1, -1)
+out.cv_out = state.out_val
+out.diff_cv = state.out_val - input.cv_in
